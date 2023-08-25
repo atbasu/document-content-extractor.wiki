@@ -1,33 +1,14 @@
 ## Table of Contents
 
 1. [Using it as a Standalone App](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#using-it-as-a-standaloe-app)
-    1. Step 1: Download the project code
-    2. Step 2: Install the latest version of Python
-    3. Step 3: Install necessary requirements
-    4. Step 4: Create three folders in the project directory
-    5. Step 5: Update the key and other settings in the `config.ini` file
-    6. Step 6.1: Move a PDF file into the `sample forms` folder
-    7. Step 7.1: Run the program
-2. [Application Input](#application-input)
-3. [Application Output](#application-output)
-    1. CLI output
-    2. Results file
-    3. Corrections file
-    4. Metrics file
-4. [Potential Issues](#potential-issues)
+    1. [Application Input](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#application-input)
+    2. [Application Output](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#application-output)
+2. [Potential Issues](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#potential-issues)
     1. ClientConnectorCertificateError
-5. [Using it as a Microservice](#using-it-as-a-microservice)
-    1. Step 6.2: Start the app
-    2. Step 7.2: Use the API invocation method
-6. [API Input](#api-input)
-7. [API Output](#api-output)
-8. [Fine-Tuning the Adapter](#fine-tuning-the-adapter)
-    1. Updating the `config.ini` File
-    2. Modifying the `parser_config` File
-    3. Editing the Stopwords List
-        1. `config.ini`
-        2. `parser_config`
-        3. Stopwords
+3. [Using it as a Microservice](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#using-it-as-a-microservice)
+    1. [API Input](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#api-input)
+    2. [API Output](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#api-output)
+3. [Fine-Tuning the Adapter](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#fine-tuning-the-adapter)
 
 ***
 
@@ -47,10 +28,10 @@ Step 7.1. run the program:
 python document-content-extractor.py
 ```
 
-## Application input
+### Application input
 _coming soon_
 
-## Application output
+### Application output
 1. CLI output
 2. results file
 3. corrections file
@@ -183,7 +164,10 @@ total_tokens, prompt_tokens, response_tokens
   'run_time': time taken in second for open ai apis to process the queryies and return a result
 }
 ```
-----
+
+
+***
+
 
 ## Fine tuning the adapter
 
