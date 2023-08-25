@@ -1,3 +1,19 @@
+## Table of Contents
+
+- [Application Workflow](#application-workflow)
+  - [Step 1: Configuration Setup](#step-1-configuration-setup)
+  - [Step 2: Document Reading](#step-2-document-reading)
+  - [Step 3: Clean and Format Prompt](#step-3-clean-and-format-prompt)
+  - [Step 4: Asynchronous Extraction](#step-4-asynchronous-extraction)
+  - [Step 5: Results Processing](#step-5-results-processing)
+  - [Step 6: Output and Logging](#step-6-output-and-logging)
+  - [Step 7: Error Handling](#step-7-error-handling)
+- [Summary](#summary)
+
+
+***
+
+
 ## Application Workflow
 
 The document content extraction application is designed to automate the process of extracting specific information from closing confirmation text using the OpenAI API. The application follows a series of steps to achieve this:
