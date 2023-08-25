@@ -1,4 +1,19 @@
-# Overview
+# Table of Contents
+
+- [Overview](#overview)
+- [App.py](#apppy)
+- [document_content_extractor.py](#document_content_extractorpy)
+- [content_extractor.py](#content_extractorpy)
+- [utils.py](#utilspy)
+- [document_reader.py](#document_readerpy)
+- [config.ini](#configini)
+- [closewise_parser_configurator.json](#closewise_parser_configuratorjson)
+
+
+***
+
+
+## Overview
 
 ![Flowchart Operation FLowchart](image_url)
 
