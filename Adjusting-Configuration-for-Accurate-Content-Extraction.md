@@ -56,6 +56,48 @@ You might adjust it as follows:
 
 Refer to the documentation provided by the application for detailed explanations of each field attribute and how they impact content extraction. Additionally, consider exploring regular expressions (regex) to create accurate patterns for value extraction.
 
+## How to Fix Incorrect Extractions Using the Application
+
+1. **Run the Application:** Start by running the application using the following command:
+```cmd
+python app.py --file path_to_your_document --model your_openai_model --parser_config path_to_your_parser_config
+
+```
+Replace `path_to_your_document` with the path to the document you want to process, `your_openai_model` with the OpenAI model you're using, and `path_to_your_parser_config` with the path to your `closewise_parser_configurator.json` file.
+
+2. **Review Extraction Results:** After the application runs, it will provide extraction results for various fields. If you notice that some of the extracted values are incorrect, follow these steps to fix them:
+
+3. **Identify Incorrect Extractions:** Review the extraction results displayed by the application. Identify the fields for which the extracted values are incorrect.
+
+4. **Generate Correction Prompt:** For each field with incorrect extraction, you can generate a correction prompt to guide the OpenAI API in providing accurate results. The application provides you with the option to generate this correction prompt interactively.
+
+5. **Enter Correction Information:** When prompted by the application, enter the names of the fields that need correction, separated by commas.
+
+6. **Provide Correct Values:** For each field that needs correction, enter the correct value that should have been extracted. If the value is already correct, you can skip to the next field.
+
+7. **Provide Justification:** Provide a brief justification for why the corrected value is accurate. This helps in fine-tuning the correction prompt for OpenAI.
+
+8. **Repeat for Other Fields:** If there are multiple fields with incorrect extractions, repeat steps 5-7 for each of them.
+
+9. **Generate Correction Prompt Output:** Once you've provided corrections for all necessary fields, the application will generate a correction prompt based on your inputs.
+
+10. **Review Correction Prompt:** The application will display the generated correction prompt. Review it to ensure that it accurately conveys the corrections you want to make.
+
+11. **Use the Correction Prompt:** Copy the generated correction prompt and use it in the ChatGPT interface (https://chat.openai.com/) to identify fixes for the extraction errors. Paste the prompt and interact with the model to get suggestions for fixing the incorrect extractions.
+
+12. **Apply the Fixes:** Review the suggestions provided by ChatGPT based on the correction prompt. Apply the suggested fixes to the `closewise_parser_configurator.json` file to improve the extraction accuracy.
+
+13. **Modify Parser Configuration:** Open the `closewise_parser_configurator.json` file and locate the relevant fields that were incorrectly extracted. Adjust the field definitions, keywords, or patterns as necessary to improve extraction accuracy.
+
+14. **Save Changes:** Save the changes to the `closewise_parser_configurator.json` file.
+
+15. **Re-run the Application:** Run the application again using the modified `closewise_parser_configurator.json` file. Verify if the changes have improved the extraction accuracy for the fields that were previously incorrect.
+
+16. **Iterate if Necessary:** If further adjustments are needed to achieve accurate extractions, repeat steps 3-15 until you are satisfied with the extraction results.
+
+By following these steps, you can leverage the provided application to identify and fix incorrect extractions by adjusting the `closewise_parser_configurator.json` file and iteratively improving the extraction accuracy.
+
+
 ## Conclusion
 
 By adjusting the `closewise_parser_configurator.json` configuration file, you can enhance the accuracy of content extraction from closing confirmation text. Regular testing, iteration, and a solid understanding of the field attributes will empower you to tailor the extraction process to your specific requirements.
