@@ -1,6 +1,6 @@
 ## Table of Contents
 
-1. [Using it as a Standalone App](#using-it-as-a-standalone-app)
+1. [Using it as a Standalone App](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#using-it-as-a-standaloe-app)
     1. Step 1: Download the project code
     2. Step 2: Install the latest version of Python
     3. Step 3: Install necessary requirements
