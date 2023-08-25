@@ -4,7 +4,7 @@
     1. [Application Input](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#application-input)
     2. [Application Output](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#application-output)
 2. [Potential Issues](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#potential-issues)
-    1. ClientConnectorCertificateError
+    1. [ClientConnectorCertificateError](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#clientconnectorcertificateerror)
 3. [Using it as a Microservice](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#using-it-as-a-microservice)
     1. [API Input](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#api-input)
     2. [API Output](https://github.com/atbasu/document-content-extractor/wiki/Getting-Started#api-output)
