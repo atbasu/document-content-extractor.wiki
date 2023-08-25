@@ -4,6 +4,7 @@
 - [Steps to Adjust the Configuration](#steps-to-adjust-the-configuration)
 - [Example Adjustment](#example-adjustment)
 - [Documentation and Resources](#documentation-and-resources)
+- [How to Fix Incorrect Extractions Using the Application](#how-to-fix-incorrect-extractions-using-the-application)
 - [Conclusion](#conclusion)
 
 ***
