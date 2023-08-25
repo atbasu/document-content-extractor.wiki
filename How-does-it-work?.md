@@ -2,7 +2,7 @@
 
 The document content extraction application is designed to automate the process of extracting specific information from closing confirmation text using the OpenAI API. The application follows a series of steps to achieve this:
 
-![Application Architecture Diagram](https://drive.google.com/file/d/1uNPrD4Lv24479cOdb5dTBAGqtpUqwvhX/view?usp=sharing)
+![Application Architecture Diagram](https://photos.app.goo.gl/oM622LLp8dFLJBYV7)
 
 ### Step 1: Configuration Setup
 
