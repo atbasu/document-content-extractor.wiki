@@ -16,10 +16,7 @@
 
 ## Application Workflow
 
-The document content extraction application is designed to automate the process of extracting specific information from closing confirmation text using the OpenAI API. The application follows a series of steps to achieve this:
-
-![Main Flowchart](https://github.com/atbasu/document-content-extractor/assets/21064558/e34adc0e-69ed-4d8e-9464-013d5d56cf89)
-
+The document content extraction application is designed to automate the process of extracting specific information from closing confirmation text using the OpenAI API. The application follows a series of steps to achieve this. Refer to the Application Flowchart for a visual overview.
 
 ### Step 1: Configuration Setup
 
