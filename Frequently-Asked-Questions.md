@@ -60,6 +60,13 @@ The application processes each chunk of the prompt and generates the final outpu
   - After obtaining responses for all prompts, the process_results function processes these responses.
   - It logs each prompt and its corresponding response.
   - It uses the `extract_values` function to extract key-value pairs from the response text in the format [field]: [value].
+    - Input Text Splitting: The function takes a text input and splits it into individual lines using the newline character ('\n') as a delimiter. This step separates the text into distinct lines, assuming that each line contains a key-value pair in the format "[Key]: [Value]."
+    - Iterating Over Lines: The function iterates over each line obtained from the text split.
+    - Key-Value Pair Detection: For each line, it checks if there is a colon (':') present. The colon is used as a delimiter between the key and the corresponding value in the expected format.
+    - Extraction of Key and Value: If a colon is found in the line, the function splits the line into two parts: the key and the value. It uses the split method with a limit of 1 (split(':', 1)) to ensure that only the first colon is used as the delimiter. This avoids issues if the value contains additional colons.
+    - Cleaning Key and Value: After splitting, any leading or trailing whitespace is removed from both the key and the value using the strip method. This ensures that extraneous spaces do not affect the extracted data.
+    - Storing Key-Value Pair: The key-value pair is then added to a dictionary called data_dict, where the key is the cleaned key, and the value is the cleaned value. This process continues for each line in the input text.
+    - Completion of Extraction: Once all lines have been processed, the function returns the data_dict containing all the extracted key-value pairs.
 
 - Output Formatting:
 
