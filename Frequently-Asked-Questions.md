@@ -1,8 +1,8 @@
 ## Table of Contents
 
 1. [How is the prompt divided into chunks to handle parallel processing?](#how-is-the-prompt-divided-into-chunks-to-handle-parallel-processing)
-2. [How can user feedback on extractions in one run used to improve extractions in future runs?](#how-can-user-feedback-on-extractions-in-one-run-used-to-improve-extractions-in-future-runs)
-3. [How does the application process each chunk of the prompt and then generate the final output in required format?]()
+2. [How does the application process each chunk of the prompt and then generate the final output in required format?](how-does-the-application-process-each-chunk-of-the-prompt-and-then-generate-the-final-output-in-required-format)
+3. [How can user feedback on extractions in one run used to improve extractions in future runs?](#how-can-user-feedback-on-extractions-in-one-run-used-to-improve-extractions-in-future-runs)
 
 
 ***
@@ -26,50 +26,9 @@ The prompt is converted into chunks using the following steps within the [get_pr
 
 In summary, the get_prompts function divides the original prompt into multiple smaller prompts by splitting the fields based on the specified number of splits. Each chunk of fields is used to generate a new prompt, resulting in a list of prompts that can be used for further processing.
 
-## How can user feedback on extractions in one run used to improve extractions in future runs?
-
-the function [check_for_errors]() allows the user to provide feedback on incorrect extractions from a prompt. This feedback can be used to improve extractions in future runs as follows:
-
-1. User Identification of Incorrect Values:
- - The user is prompted to identify if any of the extracted values are incorrect by answering "y" or "n."
- - If the user identifies incorrect values ("y"), they are asked to specify which fields contain incorrect values.
-
-2. Correction Input:
-
- - For each identified field with incorrect values, the user is prompted to provide:
-    1. The correct value for the field.
-    2. A justification or explanation for the correction.
-
-3. Corrections Dictionary:
-
- - The corrections made by the user are collected in a corrections dictionary, where each entry contains:
-    - The field name.
-    - The corrected value.
-    - The justification for the correction.
-
-4. Use of Corrections for Future Runs:
-
- - The corrections dictionary can be used to refine and improve the prompt for future runs.
- - Specifically, the corrections can be applied to modify the prompt by updating the values or conditions that led to incorrect extractions.
-
-5. Generation of Correction Prompt:
-
- - The function generate_correction_prompt is used to construct a correction prompt.
- - This prompt includes the original prompt, highlighting the fields with incorrect extractions and providing the correct values and justifications.
- - The correction prompt solicits suggestions from the user on how to modify the original prompt to improve extractions.
- - Check out the [Example of Correction Prompt with Response](https://github.com/atbasu/document-content-extractor/wiki/Example-of-Correction-Prompt-with-Response) for more details
-
-6. Incorporating User Suggestions:
-
- - Based on the user's feedback and the generated correction prompt, the user can suggest modifications to the original prompt.
- - These modifications may involve rephrasing or restructuring the prompt to make it clearer or more specific, addressing the issues that led to incorrect extractions.
-
-In summary, user feedback on incorrect extractions in one run is used to identify problematic areas in the prompt and provide corrections. These corrections, along with the user's input on how to modify the prompt, can be used to iteratively refine and improve the prompt for future runs, thereby enhancing the accuracy of extractions.
-
-
 ## How does the application process each chunk of the prompt and then generate the final output in required format?
 
-The application processes each chunk of the prompt and generates the final output in the required format through the following steps, primarily involving the functions process_prompts, process_chunk, process_results, and extract_values:
+The application processes each chunk of the prompt and generates the final output in the required format through the following steps, primarily involving the functions [process_prompts, process_chunk, process_results, and extract_values](https://github.com/atbasu/document-content-extractor/wiki/Code-Walkthrough#function-descriptions-2):
 
 - process_prompts Function:
 
@@ -115,3 +74,43 @@ The final output consists of two parts:
 
 
 In summary, the application processes each chunk of the prompt asynchronously, sends it to the OpenAI API, collects and logs the responses, extracts key-value pairs, and aggregates usage statistics. The final output is presented in the required format, making use of dictionaries (output_dict and usage_dict) to store the relevant data.
+
+## How can user feedback on extractions in one run used to improve extractions in future runs?
+
+the function [check_for_errors](https://github.com/atbasu/document-content-extractor/wiki/Code-Walkthrough#document_content_extractorpy) allows the user to provide feedback on incorrect extractions from a prompt. This feedback can be used to improve extractions in future runs as follows:
+
+1. User Identification of Incorrect Values:
+ - The user is prompted to identify if any of the extracted values are incorrect by answering "y" or "n."
+ - If the user identifies incorrect values ("y"), they are asked to specify which fields contain incorrect values.
+
+2. Correction Input:
+
+ - For each identified field with incorrect values, the user is prompted to provide:
+    1. The correct value for the field.
+    2. A justification or explanation for the correction.
+
+3. Corrections Dictionary:
+
+ - The corrections made by the user are collected in a corrections dictionary, where each entry contains:
+    - The field name.
+    - The corrected value.
+    - The justification for the correction.
+
+4. Use of Corrections for Future Runs:
+
+ - The corrections dictionary can be used to refine and improve the prompt for future runs.
+ - Specifically, the corrections can be applied to modify the prompt by updating the values or conditions that led to incorrect extractions.
+
+5. Generation of Correction Prompt:
+
+ - The function generate_correction_prompt is used to construct a correction prompt.
+ - This prompt includes the original prompt, highlighting the fields with incorrect extractions and providing the correct values and justifications.
+ - The correction prompt solicits suggestions from the user on how to modify the original prompt to improve extractions.
+ - Check out the [Example of Correction Prompt with Response](https://github.com/atbasu/document-content-extractor/wiki/Example-of-Correction-Prompt-with-Response) for more details
+
+6. Incorporating User Suggestions:
+
+ - Based on the user's feedback and the generated correction prompt, the user can suggest modifications to the original prompt.
+ - These modifications may involve rephrasing or restructuring the prompt to make it clearer or more specific, addressing the issues that led to incorrect extractions.
+
+In summary, user feedback on incorrect extractions in one run is used to identify problematic areas in the prompt and provide corrections. These corrections, along with the user's input on how to modify the prompt, can be used to iteratively refine and improve the prompt for future runs, thereby enhancing the accuracy of extractions.
