@@ -115,7 +115,7 @@ The `content_extractor.py` section of the code provides functions for processing
 
 ## Function Descriptions
 
-1. `clean_prompt` (Line 13-52)
+1. `clean_prompt` ([Line 13](https://github.com/atbasu/document-content-extractor/blob/800a1b61973a602b43d1f706ed8c08138ad5f88e/content_extractor.py#L13)-52)
    - Cleans a prompt by tokenizing and removing stop words.
    - Adjusts the prompt to fit within a specified token limit.
 
