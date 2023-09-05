@@ -77,17 +77,17 @@ The document content extraction application is designed to automate the process 
 
 The prompt is converted into chunks using the following steps within the [get_prompts](https://github.com/atbasu/document-content-extractor/wiki/Code-Walkthrough#function-descriptions-2) function:
 
-Calculate the number of fields to be processed. This is determined by the length of the fields list, which is obtained by calling the get_formatted_prompt_fields function with the config and the is_required function as arguments.
+1. Calculate the number of fields to be processed. This is determined by the length of the fields list, which is obtained by calling the get_formatted_prompt_fields function with the config and the is_required function as arguments.
 
-Determine the number of splits based on the splits variable, which is obtained from the env_vars dictionary. The splits variable specifies how many chunks the prompt should be split into.
+2. Determine the number of splits based on the splits variable, which is obtained from the env_vars dictionary. The splits variable specifies how many chunks the prompt should be split into.
 
-Calculate the chunk_size by dividing the total number of fields by the number of splits. The math.ceil function is used to ensure that the chunks are evenly distributed, rounding up to the nearest integer if needed.
+3. Calculate the chunk_size by dividing the total number of fields by the number of splits. The math.ceil function is used to ensure that the chunks are evenly distributed, rounding up to the nearest integer if needed.
 
-Once the chunk_size is determined, the original prompt text is divided into multiple prompts. This is done by iterating over a range from 0 to splits - 1.
+4. Once the chunk_size is determined, the original prompt text is divided into multiple prompts. This is done by iterating over a range from 0 to splits - 1.
 
-For each iteration, a new prompt is generated using the format_prompt function. This function takes various components, including the prefix, a subset of fields based on the current chunk, midfix, the cleaned_text, and suffix. These components are combined to create a new prompt.
+5. For each iteration, a new prompt is generated using the format_prompt function. This function takes various components, including the prefix, a subset of fields based on the current chunk, midfix, the cleaned_text, and suffix. These components are combined to create a new prompt.
 
-The resulting prompts are collected in a list, and this list of prompts is returned from the get_prompts function.
+6. The resulting prompts are collected in a list, and this list of prompts is returned from the get_prompts function.
 
 In summary, the get_prompts function divides the original prompt into multiple smaller prompts by splitting the fields based on the specified number of splits. Each chunk of fields is used to generate a new prompt, resulting in a list of prompts that can be used for further processing.
 
