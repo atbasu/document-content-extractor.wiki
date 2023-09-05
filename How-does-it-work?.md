@@ -8,6 +8,9 @@
   - [Step 5: Results Processing](#step-5-results-processing)
   - [Step 6: Output and Logging](#step-6-output-and-logging)
   - [Step 7: Error Handling](#step-7-error-handling)
+- [Frequently asked questions](#frequently-asked-questions)
+  - [How is the prompt divided into chunks to handle parallel processing?](#how-is-the-prompt-divided-into-chunks-to-handle-parallel-processing)
+  - [How can user feedback on extractions in one run used to improve extractions in future runs?](#how-can-user-feedback-on-extractions-in-one-run-used-to-improve-extractions-in-future-runs)
 - [Summary](#summary)
 
 
