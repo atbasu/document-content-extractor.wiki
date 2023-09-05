@@ -32,11 +32,11 @@ The application processes each chunk of the prompt and generates the final outpu
 
 - `process_prompts` Function:
 
-The `process_prompts` function is called with the event and `env_vars` as parameters. This function is responsible for querying multiple prompts asynchronously.
+  The `process_prompts` function is called with the event and `env_vars` as parameters. This function is responsible for querying multiple prompts asynchronously.
 
 - Async Querying of Prompts:
 
-Inside the `process_prompts` function, a list of prompts to be queried is obtained using the `get_prompts` function. These prompts are divided into chunks, and the `cleaned_text` variable is also obtained.
+  Inside the `process_prompts` function, a list of prompts to be queried is obtained using the `get_prompts` function. These prompts are divided into chunks, and the `cleaned_text` variable is also obtained.
 
 - Asynchronous Processing of Prompts:
 
@@ -53,7 +53,7 @@ Inside the `process_prompts` function, a list of prompts to be queried is obtain
 
 - Collecting Prompt Results:
 
-In the `process_prompts` function, the results from all the asynchronous queries are collected into the responses list.
+  In the `process_prompts` function, the results from all the asynchronous queries are collected into the responses list.
 
 - `process_results` Function:
 
@@ -68,7 +68,7 @@ In the `process_prompts` function, the results from all the asynchronous queries
 
 - Final Output:
 
-The final output consists of two parts:
+  The final output consists of two parts:
   1. `output_dict`: Contains key-value pairs extracted from all prompts.
   2. `usage_dict`: Contains aggregated usage statistics from all prompts.
 
@@ -77,7 +77,7 @@ In summary, the application processes each chunk of the prompt asynchronously, s
 
 ## How can user feedback on extractions in one run used to improve extractions in future runs?
 
-the function [check_for_errors](https://github.com/atbasu/document-content-extractor/wiki/Code-Walkthrough#document_content_extractorpy) allows the user to provide feedback on incorrect extractions from a prompt. This feedback can be used to improve extractions in future runs as follows:
+The function [check_for_errors](https://github.com/atbasu/document-content-extractor/wiki/Code-Walkthrough#document_content_extractorpy) allows the user to provide feedback on incorrect extractions from a prompt. This feedback can be used to improve extractions in future runs as follows:
 
 1. User Identification of Incorrect Values:
    - The user is prompted to identify if any of the extracted values are incorrect by answering "y" or "n."
