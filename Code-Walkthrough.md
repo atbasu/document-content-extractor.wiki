@@ -15,7 +15,7 @@
 
 ## Overview
 
-![Flowchart Operation FLowchart](image_url)
+Refer to the [Application Flowchart](https://github.com/atbasu/document-content-extractor/wiki/Application-Flowchart) for a visual overview.
 
 ## [App.py](https://github.com/atbasu/document-content-extractor/blob/master/app.py)
 
