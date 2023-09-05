@@ -40,16 +40,16 @@ Inside the process_prompts function, a list of prompts to be queried is obtained
 
 - Asynchronous Processing of Prompts:
 
- - The code asynchronously processes each prompt chunk by calling the process_chunk function in parallel using asyncio. Each prompt is passed as a parameter to process_chunk.
- - The function parameters include model information, API key, and other retry-related configurations.
+  - The code asynchronously processes each prompt chunk by calling the process_chunk function in parallel using asyncio. Each prompt is passed as a parameter to process_chunk.
+  - The function parameters include model information, API key, and other retry-related configurations.
 
 - process_chunk Function:
 
- - The process_chunk function is responsible for sending a single prompt to the OpenAI API for completion. It handles retries, error handling, and response retrieval.
- - It sends an HTTP POST request to the OpenAI API, including the prompt, model, API key, and other parameters.
- - If the API response is successful (status code 200), the JSON response is returned as the result.
- - If the API returns a 500 status code (indicating a server error), it retries up to the specified number of times with a delay.
- - It also handles other potential error scenarios (e.g., 401 for authentication, 429 for rate limiting).
+  - The process_chunk function is responsible for sending a single prompt to the OpenAI API for completion. It handles retries, error handling, and response retrieval.
+  - It sends an HTTP POST request to the OpenAI API, including the prompt, model, API key, and other parameters.
+  - If the API response is successful (status code 200), the JSON response is returned as the result.
+  - If the API returns a 500 status code (indicating a server error), it retries up to the specified number of times with a delay.
+  - It also handles other potential error scenarios (e.g., 401 for authentication, 429 for rate limiting).
 
 Collecting Prompt Results:
 
@@ -57,20 +57,20 @@ In the process_prompts function, the results from all the asynchronous queries a
 
 - process_results Function:
 
- - After obtaining responses for all prompts, the process_results function processes these responses.
- - It logs each prompt and its corresponding response.
- - It uses the extract_values function to extract key-value pairs from the response text in the format [..]: [...].
+  - After obtaining responses for all prompts, the process_results function processes these responses.
+  - It logs each prompt and its corresponding response.
+  - It uses the extract_values function to extract key-value pairs from the response text in the format [..]: [...].
 
 - Output Formatting:
 
- - The extracted key-value pairs are stored in the output_dict.
- - The usage statistics for each prompt response are collected and aggregated into the usage_dict.
+  - The extracted key-value pairs are stored in the output_dict.
+  - The usage statistics for each prompt response are collected and aggregated into the usage_dict.
 
 - Final Output:
 
 The final output consists of two parts:
- 1. output_dict: Contains key-value pairs extracted from all prompts.
- 2. usage_dict: Contains aggregated usage statistics from all prompts.
+  1. output_dict: Contains key-value pairs extracted from all prompts.
+  2. usage_dict: Contains aggregated usage statistics from all prompts.
 
 
 In summary, the application processes each chunk of the prompt asynchronously, sends it to the OpenAI API, collects and logs the responses, extracts key-value pairs, and aggregates usage statistics. The final output is presented in the required format, making use of dictionaries (output_dict and usage_dict) to store the relevant data.
@@ -80,37 +80,37 @@ In summary, the application processes each chunk of the prompt asynchronously, s
 the function [check_for_errors](https://github.com/atbasu/document-content-extractor/wiki/Code-Walkthrough#document_content_extractorpy) allows the user to provide feedback on incorrect extractions from a prompt. This feedback can be used to improve extractions in future runs as follows:
 
 1. User Identification of Incorrect Values:
- - The user is prompted to identify if any of the extracted values are incorrect by answering "y" or "n."
- - If the user identifies incorrect values ("y"), they are asked to specify which fields contain incorrect values.
+   - The user is prompted to identify if any of the extracted values are incorrect by answering "y" or "n."
+   - If the user identifies incorrect values ("y"), they are asked to specify which fields contain incorrect values.
 
 2. Correction Input:
 
- - For each identified field with incorrect values, the user is prompted to provide:
-    1. The correct value for the field.
-    2. A justification or explanation for the correction.
+   - For each identified field with incorrect values, the user is prompted to provide:
+     1. The correct value for the field.
+     2. A justification or explanation for the correction.
 
 3. Corrections Dictionary:
 
- - The corrections made by the user are collected in a corrections dictionary, where each entry contains:
-    - The field name.
-    - The corrected value.
-    - The justification for the correction.
+   - The corrections made by the user are collected in a corrections dictionary, where each entry contains:
+     - The field name.
+     - The corrected value.
+     - The justification for the correction.
 
 4. Use of Corrections for Future Runs:
 
- - The corrections dictionary can be used to refine and improve the prompt for future runs.
- - Specifically, the corrections can be applied to modify the prompt by updating the values or conditions that led to incorrect extractions.
+   - The corrections dictionary can be used to refine and improve the prompt for future runs.
+   - Specifically, the corrections can be applied to modify the prompt by updating the values or conditions that led to incorrect extractions.
 
 5. Generation of Correction Prompt:
 
- - The function generate_correction_prompt is used to construct a correction prompt.
- - This prompt includes the original prompt, highlighting the fields with incorrect extractions and providing the correct values and justifications.
- - The correction prompt solicits suggestions from the user on how to modify the original prompt to improve extractions.
- - Check out the [Example of Correction Prompt with Response](https://github.com/atbasu/document-content-extractor/wiki/Example-of-Correction-Prompt-with-Response) for more details
+   - The function generate_correction_prompt is used to construct a correction prompt.
+   - This prompt includes the original prompt, highlighting the fields with incorrect extractions and providing the correct values and justifications.
+   - The correction prompt solicits suggestions from the user on how to modify the original prompt to improve extractions.
+   - Check out the [Example of Correction Prompt with Response](https://github.com/atbasu/document-content-extractor/wiki/Example-of-Correction-Prompt-with-Response) for more details
 
 6. Incorporating User Suggestions:
 
- - Based on the user's feedback and the generated correction prompt, the user can suggest modifications to the original prompt.
- - These modifications may involve rephrasing or restructuring the prompt to make it clearer or more specific, addressing the issues that led to incorrect extractions.
+   - Based on the user's feedback and the generated correction prompt, the user can suggest modifications to the original prompt.
+   - These modifications may involve rephrasing or restructuring the prompt to make it clearer or more specific, addressing the issues that led to incorrect extractions.
 
 In summary, user feedback on incorrect extractions in one run is used to identify problematic areas in the prompt and provide corrections. These corrections, along with the user's input on how to modify the prompt, can be used to iteratively refine and improve the prompt for future runs, thereby enhancing the accuracy of extractions.
