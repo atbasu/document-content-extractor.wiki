@@ -115,34 +115,34 @@ The `content_extractor.py` section of the code provides functions for processing
 
 ## Function Descriptions
 
-1. `clean_prompt` ([Line 13](https://github.com/atbasu/document-content-extractor/blob/800a1b61973a602b43d1f706ed8c08138ad5f88e/content_extractor.py#L13)-52)
+1. `clean_prompt` ([Line 13](https://github.com/atbasu/document-content-extractor/blob/800a1b61973a602b43d1f706ed8c08138ad5f88e/content_extractor.py#L13)-37)
    - Cleans a prompt by tokenizing and removing stop words.
    - Adjusts the prompt to fit within a specified token limit.
 
-2. `get_prompts` (Line 55-95)
+2. `get_prompts` ([Line 40](https://github.com/atbasu/document-content-extractor/blob/800a1b61973a602b43d1f706ed8c08138ad5f88e/content_extractor.py#L40)-77)
    - Generates prompts from a given text based on parser configuration.
    - Cleans the prompt and divides it into multiple prompts based on split configurations.
 
-3. `OpenAIException` (Line 98-103)
+3. `OpenAIException` ([Line 80](https://github.com/atbasu/document-content-extractor/blob/800a1b61973a602b43d1f706ed8c08138ad5f88e/content_extractor.py#L80)-84)
    - Custom exception class for handling OpenAI API exceptions.
 
-4. `process_chunk` (Line 106-185)
+4. `process_chunk` ([Line 87](https://github.com/atbasu/document-content-extractor/blob/800a1b61973a602b43d1f706ed8c08138ad5f88e/content_extractor.py#L87)-163)
    - Asynchronously queries the OpenAI API with a prompt.
    - Handles retries and error handling for API requests.
 
-5. `process_prompts` (Line 188-243)
+5. `process_prompts` ([Line 166](https://github.com/atbasu/document-content-extractor/blob/800a1b61973a602b43d1f706ed8c08138ad5f88e/content_extractor.py#L166)-188)
    - Asynchronously processes a list of prompts using `process_chunk`.
    - Gathers responses and cleaned text for each prompt.
 
-6. `extract_values` (Line 246-259)
+6. `extract_values` ([Line 191](https://github.com/atbasu/document-content-extractor/blob/800a1b61973a602b43d1f706ed8c08138ad5f88e/content_extractor.py#L191)-204)
    - Extracts key-value pairs from text responses.
    - Parses lines in the format "[key]: [value]" and creates a dictionary.
 
-7. `process_results` (Line 262-298)
+7. `process_results` ([Line 207](https://github.com/atbasu/document-content-extractor/blob/800a1b61973a602b43d1f706ed8c08138ad5f88e/content_extractor.py#L207)-230)
    - Processes responses and generates usage statistics.
    - Extracts key-value pairs from responses and counts token usage.
 
-8. `extract_content_async` (Line 301-365)
+8. `extract_content_async` ([Line 233](https://github.com/atbasu/document-content-extractor/blob/800a1b61973a602b43d1f706ed8c08138ad5f88e/content_extractor.py#L233)-287)
    - Asynchronously processes prompts and responses.
    - Generates cleaned text, result data, and usage statistics.
 
